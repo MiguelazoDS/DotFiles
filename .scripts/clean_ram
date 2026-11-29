@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
 
 sudo sync; sudo sh -c 'echo "3" > /proc/sys/vm/drop_caches'
-sudo swapoff -a; sudo swapon -a
+
+for unit in $(systemctl list-units --type=swap --all --no-legend --plain 2>/dev/null | awk '$1 ~ /\.swap$/ {print $1}'); do
+    sudo systemctl restart "$unit" 2>/dev/null || true
+done
