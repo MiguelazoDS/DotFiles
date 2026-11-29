@@ -9,7 +9,7 @@ format = """\
 [](fg:color_red)\
 $conda\
 [](bg:#E7D7AD fg:color_red)\
-[  ](bg:#E7D7AD fg:#3a495c)\
+[󰣇 ](bg:#E7D7AD fg:#3a495c)\
 [](bg:#3a495c fg:#E7D7AD)\
 $username\
 [](bg:#b04c0b fg:#3a495c)\
@@ -61,7 +61,7 @@ style = "bg:#b04c0b"
 format = "[ $path ]($style)"
 
 [directory.substitutions]
-"Documents" = " Documents"
+"Documents" = " Documents"
 "Downloads" = " Downloads"
 "Music" = " Music"
 "Pictures" = "  Pictures"
