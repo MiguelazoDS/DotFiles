@@ -1,0 +1,14 @@
+[book]
+authors = ["Miguel"]
+language = "en"
+src = "src"
+title = "XMonad Configuration"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "ayu"
+git-repository-url = ""
+preferred-dark-theme = "ayu"

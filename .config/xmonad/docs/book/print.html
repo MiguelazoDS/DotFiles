@@ -1,0 +1,1107 @@
+<!DOCTYPE HTML>
+<html lang="en" class="ayu sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>XMonad Configuration</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "ayu";
+            const default_dark_theme = "ayu";
+            window.path_to_searchindex_js = "searchindex-2abc8ec9.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-4a1e0082.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('ayu')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">XMonad Configuration</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p>This book documents the personal <a href="https://xmonad.org">XMonad</a> window manager
+configuration living in <code>~/.config/xmonad/</code>. It is a from-source build that
+vendors upstream repos (<code>xmonad</code>, <code>xmonad-contrib</code>, <code>xmobar</code>) and wires them
+together with a cabal multi-package project.</p>
+<h2 id="key-facts-at-a-glance"><a class="header" href="#key-facts-at-a-glance">Key facts at a glance</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Aspect</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>Window manager</td><td>XMonad (compiled from vendored source)</td></tr>
+<tr><td>Mod key</td><td>Super (<code>mod4Mask</code>)</td></tr>
+<tr><td>Terminal</td><td>WezTerm (<code>wezterm</code>)</td></tr>
+<tr><td>Status bar</td><td>xmobar (from vendored source)</td></tr>
+<tr><td>Workspaces</td><td>7 numbered workspaces</td></tr>
+<tr><td>Border width</td><td>2 px</td></tr>
+<tr><td>Desktop environment features</td><td>EWMH, <code>manageDocks</code></td></tr>
+<tr><td>Keyboard layout</td><td>Spanish (<code>es</code>) set at startup</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="what-this-config-does"><a class="header" href="#what-this-config-does">What this config does</a></h2>
+<ul>
+<li>Tiling window management with three layouts: <strong>Grid</strong>, <strong>Monocle</strong> (full
+screen), and <strong>Tall</strong> (mirrored horizontally).</li>
+<li><strong>Scratchpads</strong> for a floating terminal, the <code>moc</code> music player, and
+EasyEffects, each toggled with a hotkey.</li>
+<li>A <strong>xmobar</strong> status bar fed by piped workspace/layout data
+(<code>UnsafeStdinReader</code>) and a set of custom shell scripts that render battery,
+memory, disk, CPU, volume, VPN, headset, weather, package updates, and the
+music player state.</li>
+<li>EWMH support (<code>ewmh</code>) so tiling plays well with desktop-aware applications.</li>
+<li>Managed floating behavior for dialogs and media players.</li>
+</ul>
+<h2 id="building-and-running"><a class="header" href="#building-and-running">Building and running</a></h2>
+<pre><code class="language-sh">./build          # cabal build
+./recompile      # xmonad --recompile &amp;&amp; xmonad --restart
+</code></pre>
+<p>Reload the configuration in-session with <code>M-S-r</code>.</p>
+<h2 id="reading-order"><a class="header" href="#reading-order">Reading order</a></h2>
+<p>If you are new to this configuration, start with
+<a href="#architecture">Architecture</a> to understand the layout of the project,
+then read <a href="#keybindings">Keybindings</a> to learn what every hotkey does.
+The remaining chapters describe each subsystem in detail.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="architecture"><a class="header" href="#architecture">Architecture</a></h1>
+<p>The project is split into a small executable entry point (<code>xmonad.hs</code>) and
+seven reusable modules under <code>lib/</code>. All configuration values are kept in
+<code>lib/Misc.hs</code>, which the other modules import.</p>
+<h2 id="project-layout"><a class="header" href="#project-layout">Project layout</a></h2>
+<pre><code>~/.config/xmonad/
+├── xmonad.hs            # Executable entry point (main-is in the cabal file)
+├── lib/
+│   ├── Misc.hs          # Applications + Custom records (terminal, browser, mod mask, border)
+│   ├── Bindings.hs      # myKeys: all keybindings; myModMask
+│   ├── Layouts.hs       # myLayoutHook: Grid / Monocle / Tall layouts
+│   ├── ManageHooks.hs   # myManageHook: floating rules + placement
+│   ├── Scratchpads.hs   # myScratchPads: named scratchpads
+│   ├── StartupHooks.hs  # myStartupHook: programs started on launch
+│   └── Workspaces.hs    # myWorkspaces: 7 workspaces with xmobar icons
+├── xmobarrc.hs          # xmobar status bar configuration
+├── xmobar_scripts/      # Shell scripts that feed data to xmobar
+├── xmonad/              # Vendored upstream xmonad source
+├── xmonad-contrib/      # Vendored upstream xmonad-contrib source
+├── xmobar/              # Vendored upstream xmobar source
+├── cabal.project        # Multi-package project referencing all 4 .cabal files
+├── xmonad-config.cabal  # The config's own cabal file
+├── hie.yaml             # HLS cradle (xmonad-config:exe:xmonad-config)
+├── build                # Wrapper: cabal build
+├── recompile            # Wrapper: xmonad --recompile &amp;&amp; xmonad --restart
+├── setup_env            # One-time bootstrap: clone repos, install toolchain, build, deploy
+└── clean_env            # Remove all traces of setup_env
+</code></pre>
+<h2 id="entry-point-xmonadhs"><a class="header" href="#entry-point-xmonadhs">Entry point (<code>xmonad.hs</code>)</a></h2>
+<p><code>xmonad.hs:32-74</code> builds the config by composing <code>desktopConfig</code> with custom
+overrides:</p>
+<ul>
+<li><strong><code>manageHook</code></strong> — <code>(isFullscreen --&gt; doFullFloat) &lt;+&gt; myManageHook &lt;+&gt; manageHook desktopConfig &lt;+&gt; manageDocks</code>. Fullscreen windows are fully
+floated, then the custom rules run, then dock handling.</li>
+<li><strong><code>logHook</code></strong> — <code>dynamicLogWithPP</code> sends workspace/layout info to xmobar via
+<code>UnsafeStdinReader</code> through a pipe spawned in <code>main</code>
+(<code>spawnPipe "xmobar $HOME/.config/xmonad/xmobarrc.hs"</code>).</li>
+<li><strong><code>modMask</code></strong> — Super (<code>myModMask custom</code>).</li>
+<li><strong><code>terminal</code></strong> — WezTerm (<code>myTerminal applications</code>).</li>
+<li><strong><code>startupHook</code></strong>, <strong><code>layoutHook</code></strong>, <strong><code>workspaces</code></strong> — delegated to the lib
+modules.</li>
+<li><strong><code>borderWidth</code></strong> — 2 px. Borders: focused = <code>#8d8f18</code>, normal = <code>#202020</code>.</li>
+<li><strong><code>additionalKeysP</code></strong> — merges <code>myKeys</code> into the default keybindings.</li>
+</ul>
+<h2 id="the-lib-modules"><a class="header" href="#the-lib-modules">The <code>lib/</code> modules</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Module</th><th>Responsibility</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Misc</code></td><td>Central definitions: <code>Applications</code> (terminal, editor, browser, music, video, file manager) and <code>Custom</code> (mod mask, border width)</td></tr>
+<tr><td><code>Bindings</code></td><td><code>myKeys</code> list of <code>(String, X ())</code> bindings, plus <code>myModMask</code></td></tr>
+<tr><td><code>Layouts</code></td><td><code>myLayoutHook</code> with Grid, Monocle, Tall layouts, spacing, window arranging, no-borders</td></tr>
+<tr><td><code>ManageHooks</code></td><td>Floating rules for specific apps + center placement for floating windows</td></tr>
+<tr><td><code>Scratchpads</code></td><td>Three named scratchpads (terminal, moc, easyeffects)</td></tr>
+<tr><td><code>StartupHooks</code></td><td>Programs spawned once at startup</td></tr>
+<tr><td><code>Workspaces</code></td><td>The 7 workspaces, rendered with xmobar action tags and icons</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="data-flow"><a class="header" href="#data-flow">Data flow</a></h2>
+<ol>
+<li><code>xmonad.hs</code> <code>main</code> spawns xmobar and pipes into it.</li>
+<li>The <code>logHook</code> writes workspace + layout names to the pipe
+(<code>UnsafeStdinReader</code>).</li>
+<li><code>xmobarrc.hs</code> defines the bar template and periodically runs the scripts in
+<code>xmobar_scripts/</code>, which emit xmobar markup (icons, colors).</li>
+<li><code>ManageHooks</code> decides where windows land; <code>Layouts</code> decides how they are
+arranged; <code>Bindings</code> drives everything from the keyboard.</li>
+</ol>
+<h2 id="toolchain"><a class="header" href="#toolchain">Toolchain</a></h2>
+<ul>
+<li>GHC 9.4.8, cabal 3.10.3.0, HLS 2.9.0.1 (via ghcup on Arch Linux).</li>
+<li><code>cabal.project</code> lists packages from all four directories; the config cabal
+file uses <code>hs-source-dirs: . lib</code>.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="keybindings"><a class="header" href="#keybindings">Keybindings</a></h1>
+<p>All bindings are defined in <code>lib/Bindings.hs</code> (<code>myKeys</code>) and merged into the
+XMonad defaults with <code>additionalKeysP</code> in <code>xmonad.hs:74</code>.</p>
+<p><strong>Mod key (<code>M</code>) = Super</strong> (<code>mod4Mask</code>). Combinations use the notation:</p>
+<ul>
+<li><code>M-</code> = Super</li>
+<li><code>S-</code> = Shift</li>
+<li><code>C-</code> = Control</li>
+</ul>
+<p>XMonad default bindings (e.g. <code>M-S-c</code> to close the focused window, <code>M-&lt;Tab&gt;</code>
+to cycle workspaces, <code>M-&lt;Space&gt;</code> is overridden here) remain active unless
+listed below. The bindings below are the custom ones.</p>
+<h2 id="xmonad--system"><a class="header" href="#xmonad--system">XMonad / system</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-S-r</code></td><td>Recompile and restart XMonad (<code>$HOME/.config/xmonad/recompile</code>)</td></tr>
+<tr><td><code>M-S-l</code></td><td>Lock the screen (<code>betterlockscreen -l dimblur</code>)</td></tr>
+<tr><td><code>M-e l</code></td><td>Quit XMonad (<code>io exitSuccess</code>)</td></tr>
+<tr><td><code>M-e p</code></td><td>Power off (<code>systemctl poweroff</code>)</td></tr>
+<tr><td><code>M-e s</code></td><td>Suspend (<code>systemctl suspend</code>)</td></tr>
+<tr><td><code>M-e r</code></td><td>Reboot (<code>systemctl reboot</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="applications"><a class="header" href="#applications">Applications</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-o</code></td><td>Open browser (Brave)</td></tr>
+<tr><td><code>M-x</code></td><td>Kill <code>mocp</code> (<code>kill -9 $(pidof mocp)</code>)</td></tr>
+<tr><td><code>M-d</code></td><td>App launcher (<code>rofi -show drun -show-icons</code>)</td></tr>
+<tr><td><code>M-n</code></td><td>Open file browser in the terminal (<code>yazi</code>)</td></tr>
+<tr><td><code>M-&lt;Return&gt;</code></td><td>Open terminal (WezTerm)</td></tr>
+<tr><td><code>M-t</code></td><td>Open file manager (<code>pcmanfm</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="notifications"><a class="header" href="#notifications">Notifications</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-S-u</code></td><td>Show available system updates as a notification</td></tr>
+<tr><td><code>M-m</code></td><td>Show detailed memory usage notification (RAM, swap, top processes, GPU)</td></tr>
+<tr><td><code>M-w</code></td><td>Show extended weather notification (current + 3-hour forecast)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="window-management"><a class="header" href="#window-management">Window management</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-q</code></td><td>Kill the focused window (<code>kill1</code>)</td></tr>
+<tr><td><code>M-S-q</code></td><td>Kill all windows on the current workspace (<code>killAll</code>)</td></tr>
+<tr><td><code>M-r</code></td><td>Restore 16:9 display: run <code>~/.scripts/external_monitor</code> and restart picom</td></tr>
+<tr><td><code>M-c</code></td><td>Set HDMI-0 to 1920x1080@144 Hz and stop picom</td></tr>
+<tr><td><code>M-&lt;Delete&gt;</code></td><td>Push the focused floating window back into the tile (<code>W.sink</code>)</td></tr>
+<tr><td><code>M-S-&lt;Delete&gt;</code></td><td>Float the focused window at fullscreen (<code>W.float ... 1x1</code>)</td></tr>
+<tr><td><code>M-S-d</code></td><td>Copy the focused window to all workspaces (<code>copyToAll</code>)</td></tr>
+<tr><td><code>M-S-x</code></td><td>Kill all copies of the focused window except this one (<code>killAllOtherCopies</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="window-navigation"><a class="header" href="#window-navigation">Window navigation</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-l</code></td><td>Focus the master window (<code>W.focusMaster</code>)</td></tr>
+<tr><td><code>M-j</code></td><td>Focus the next window (<code>W.focusDown</code>)</td></tr>
+<tr><td><code>M-k</code></td><td>Focus the previous window (<code>W.focusUp</code>)</td></tr>
+<tr><td><code>M-&lt;Backspace&gt;</code></td><td>Promote the focused window to master (<code>promote</code>)</td></tr>
+<tr><td><code>M-S-j</code></td><td>Arrange windows back to the layout grid (<code>Arrange</code>)</td></tr>
+<tr><td><code>M-S-k</code></td><td>De-arrange / reset window arrangement (<code>DeArrange</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="moving-and-resizing-floating-windows"><a class="header" href="#moving-and-resizing-floating-windows">Moving and resizing floating windows</a></h3>
+<p>The <code>WindowArranger</code> (<code>XMonad.Layout.WindowArranger</code>) handles these. Moves and
+resizes step by 10 pixels.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-&lt;Up&gt;</code></td><td>Move the focused window up 10 px</td></tr>
+<tr><td><code>M-&lt;Down&gt;</code></td><td>Move the focused window down 10 px</td></tr>
+<tr><td><code>M-&lt;Right&gt;</code></td><td>Move the focused window right 10 px</td></tr>
+<tr><td><code>M-&lt;Left&gt;</code></td><td>Move the focused window left 10 px</td></tr>
+<tr><td><code>M-S-&lt;Up&gt;</code></td><td>Increase the focused window’s size upward</td></tr>
+<tr><td><code>M-S-&lt;Down&gt;</code></td><td>Increase the focused window’s size downward</td></tr>
+<tr><td><code>M-S-&lt;Right&gt;</code></td><td>Increase the focused window’s size to the right</td></tr>
+<tr><td><code>M-S-&lt;Left&gt;</code></td><td>Increase the focused window’s size to the left</td></tr>
+<tr><td><code>M-C-&lt;Up&gt;</code></td><td>Decrease the focused window’s size upward</td></tr>
+<tr><td><code>M-C-&lt;Down&gt;</code></td><td>Decrease the focused window’s size downward</td></tr>
+<tr><td><code>M-C-&lt;Right&gt;</code></td><td>Decrease the focused window’s size to the right</td></tr>
+<tr><td><code>M-C-&lt;Left&gt;</code></td><td>Decrease the focused window’s size to the left</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="layouts"><a class="header" href="#layouts">Layouts</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-&lt;Space&gt;</code></td><td>Switch to the next layout</td></tr>
+<tr><td><code>M-C-h</code></td><td>Shrink the master area (<code>Shrink</code>)</td></tr>
+<tr><td><code>M-C-l</code></td><td>Expand the master area (<code>Expand</code>)</td></tr>
+<tr><td><code>M-C-j</code></td><td>Mirror shrink</td></tr>
+<tr><td><code>M-C-k</code></td><td>Mirror expand</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="scratchpads"><a class="header" href="#scratchpads">Scratchpads</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-a</code></td><td>Toggle the music player scratchpad (<code>moc</code>)</td></tr>
+<tr><td><code>M-u</code></td><td>Toggle the terminal scratchpad</td></tr>
+<tr><td><code>M-p</code></td><td>Toggle the EasyEffects scratchpad</td></tr>
+</tbody>
+</table>
+</div>
+<p>See <a href="#scratchpads-1">Scratchpads</a>.</p>
+<h2 id="multimedia-keys"><a class="header" href="#multimedia-keys">Multimedia keys</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Key</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td><code>M-S-b</code></td><td>Toggle the Bluetooth headset (<code>~/.scripts/bt_headset_toggle</code>)</td></tr>
+<tr><td><code>M-f</code></td><td>Screenshot selection (<code>flameshot gui</code>)</td></tr>
+<tr><td><code>M-S-f</code></td><td>Screenshot full screen (<code>flameshot full</code>)</td></tr>
+<tr><td><code>XF86MonBrightnessUp</code></td><td>Increase brightness by 5% (<code>light -A 5</code>)</td></tr>
+<tr><td><code>XF86MonBrightnessDown</code></td><td>Decrease brightness by 5% (<code>light -U 5</code>)</td></tr>
+<tr><td><code>XF86AudioPlay</code></td><td>Toggle play/pause (<code>mocp -G</code>)</td></tr>
+<tr><td><code>XF86AudioPrev</code></td><td>Previous track (<code>mocp -r</code>)</td></tr>
+<tr><td><code>XF86AudioNext</code></td><td>Next track (<code>mocp -f</code>)</td></tr>
+<tr><td><code>XF86AudioStop</code></td><td>Stop playback (<code>mocp -s</code>)</td></tr>
+<tr><td><code>XF86AudioMute</code></td><td>Toggle mute (<code>pamixer -t</code>)</td></tr>
+<tr><td><code>XF86AudioLowerVolume</code></td><td>Volume down 5% (<code>pamixer -d 5</code>)</td></tr>
+<tr><td><code>XF86AudioRaiseVolume</code></td><td>Volume up 5% (<code>pamixer -i 5</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="libbindingshs-source-reference"><a class="header" href="#libbindingshs-source-reference"><code>lib/Bindings.hs</code> source reference</a></h2>
+<pre><code class="language-haskell">myKeys :: [(String, X ())]
+myKeys = [ ... ]  -- the complete list shown above
+</code></pre>
+<p>Note the window-navigation bindings override the XMonad defaults for <code>M-j</code>,
+<code>M-k</code>, <code>M-l</code> (defaults use <code>M-&lt;Down&gt;</code>, <code>M-&lt;Up&gt;</code>, <code>M-S-&lt;Tab&gt;</code>/<code>M-S-&lt;Return&gt;</code>
+for master focus).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="workspaces"><a class="header" href="#workspaces">Workspaces</a></h1>
+<p>Seven numbered workspaces are defined in <code>lib/Workspaces.hs</code>
+(<code>myWorkspaces</code>). They are rendered for xmobar with clickable action tags and
+Nerd Font icons.</p>
+<h2 id="definition"><a class="header" href="#definition">Definition</a></h2>
+<pre><code class="language-haskell">workspaceNumber :: Int
+workspaceNumber = 7
+
+myWorkspaces :: [String]
+myWorkspaces =
+  [ "&lt;action=xdotool key super+" ++ show i ++ "&gt;" ++ ws ++ "&lt;/action&gt;"
+     | (i, ws) &lt;- zip [1 .. workspaceNumber] workspaceList
+  ]
+</code></pre>
+<p>Each workspace is wrapped in an <code>&lt;action&gt;</code> tag that runs
+<code>xdotool key super+&lt;N&gt;</code>, making the workspace labels <strong>clickable</strong> in xmobar
+to switch workspaces.</p>
+<h2 id="rendering"><a class="header" href="#rendering">Rendering</a></h2>
+<p>Every workspace renders as the same icon set, colored by the default theme
+color <code>#242424</code>:</p>
+<ul>
+<li><code>openIcon</code> — a left bracket glyph (<code>\57526</code>, U+E0B6, a “powerline” block)</li>
+<li><code>workspaceColor</code> — a house/desktop icon (<code>\62060</code>, U+F26C) in <code>#e7d7ad</code> on the theme
+color</li>
+<li><code>closeIcon</code> — a right bracket glyph (<code>\57524</code>, U+E0B4)</li>
+</ul>
+<p>The visible workspace (current/hidden/empty) styling is applied by the
+<code>logHook</code> in <code>xmonad.hs</code>, which recolors the labels depending on state:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>State</th><th>Color</th><th>Style</th></tr>
+</thead>
+<tbody>
+<tr><td>Current</td><td><code>#8d8f18</code></td><td>3 px bottom border + fill</td></tr>
+<tr><td>Hidden (with windows)</td><td><code>#db3e2c</code></td><td>fill</td></tr>
+<tr><td>Hidden (no windows)</td><td><code>#e7d7ad</code></td><td>fill</td></tr>
+<tr><td>NSP (scratchpad)</td><td><code>#e7d7ad</code> on <code>#242424</code></td><td>special bracketed label</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="switching-workspaces"><a class="header" href="#switching-workspaces">Switching workspaces</a></h2>
+<ul>
+<li><code>M-&lt;Tab&gt;</code> (default) cycles workspaces.</li>
+<li>Click the workspace label in xmobar (<code>xdotool key super+N</code>).</li>
+<li>The <code>M-&lt;N&gt;</code> / <code>M-S-&lt;N&gt;</code> defaults apply (super+number, shift to move the
+focused window).</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="layouts-1"><a class="header" href="#layouts-1">Layouts</a></h1>
+<p>The layout hook is defined in <code>lib/Layouts.hs</code> (<code>myLayoutHook</code>). It is
+wrapped in several modifiers before the actual layouts are listed.</p>
+<h2 id="the-full-hook"><a class="header" href="#the-full-hook">The full hook</a></h2>
+<pre><code class="language-haskell">myLayoutHook = avoidStruts $ smartBorders $ mouseResize $ windowArrange $
+               mkToggle (NBFULL ?? NOBORDERS ?? EOT) myDefaultLayout
+  where
+    myDefaultLayout = grid ||| noBorders monocle ||| tall
+</code></pre>
+<p>The wrapper stack, from outside in:</p>
+<ol>
+<li><strong><code>avoidStruts</code></strong> — tiles windows around docks/bars (the xmobar status bar).</li>
+<li><strong><code>smartBorders</code></strong> — removes borders on single-window workspaces.</li>
+<li><strong><code>mouseResize</code></strong> — enables resizing floating windows with the mouse.</li>
+<li><strong><code>windowArrange</code></strong> — enables the arrange/de-arrange + move/resize window
+manipulation (bound in <a href="#moving-and-resizing-floating-windows">Keybindings</a>).</li>
+<li><strong><code>mkToggle (NBFULL ?? NOBORDERS ?? EOT)</code></strong> — layout toggles:
+<ul>
+<li><strong>NBFULL</strong> — fullscreen (no borders) toggle</li>
+<li><strong>NOBORDERS</strong> — toggle all borders</li>
+<li><strong>EOT</strong> — empty layout toggle (for the toggle mechanism)</li>
+</ul>
+</li>
+</ol>
+<h2 id="the-three-layouts"><a class="header" href="#the-three-layouts">The three layouts</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Layout</th><th>Icon</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Grid</strong></td><td><code>U+F0570</code></td><td>Grid with up to 12 windows, 16:10 cell ratio, 2 px inner spacing</td></tr>
+<tr><td><strong>Monocle</strong></td><td><code>U+ED50</code></td><td>Full-screen single window (up to 20 windows stacked)</td></tr>
+<tr><td><strong>Tall</strong></td><td><code>U+F503</code></td><td>Mirrored tall: master on the left, stack on the right, up to 12 windows</td></tr>
+</tbody>
+</table>
+</div>
+<p>Cycle between them with <code>M-&lt;Space&gt;</code>.</p>
+<h3 id="grid"><a class="header" href="#grid">Grid</a></h3>
+<pre><code class="language-haskell">grid = renamed [Replace gridIcon] $ limitWindows 12 $ mySpacing $
+       mkToggle (single MIRROR) $ Grid (16 / 10)
+</code></pre>
+<ul>
+<li><code>limitWindows 12</code> — at most 12 windows are tiled; the rest are left
+unmanaged by the layout.</li>
+<li><code>mkToggle (single MIRROR)</code> — the Grid can be mirrored (swap orientation).</li>
+<li>Inner spacing is 2 px (see <code>mySpacing</code> below).</li>
+</ul>
+<h3 id="monocle"><a class="header" href="#monocle">Monocle</a></h3>
+<pre><code class="language-haskell">monocle = renamed [Replace monocleIcon] $ limitWindows 20 Full
+</code></pre>
+<p>Full-screen layout. At most 20 windows are shown (all overlapping the same
+area, focused one on top).</p>
+<h3 id="tall-mirrored"><a class="header" href="#tall-mirrored">Tall (mirrored)</a></h3>
+<pre><code class="language-haskell">tall = renamed [Replace horizontalIcon] $ limitWindows 12 $ mySpacing $
+       Mirror $ Tall 1 (3/100) (1/2)
+</code></pre>
+<ul>
+<li><code>Tall 1 (3/100) (1/2)</code> — one master window, shrink/expand delta 3%, master
+area 1/2 of the screen.</li>
+<li>Wrapped in <code>Mirror</code> so the master is on the <strong>left</strong>.</li>
+<li>Also spaced 2 px and capped at 12 windows.</li>
+</ul>
+<h2 id="spacing"><a class="header" href="#spacing">Spacing</a></h2>
+<pre><code class="language-haskell">mySpacing = spacingRaw True (Border 0 0 0 0) True (Border 2 2 2 2) True
+</code></pre>
+<p>A uniform 2 px inner gap between windows. The outermost screen edge gets no
+padding (the <code>(Border 0 0 0 0)</code> outer value); the 2 px border applies to each
+window’s inner edge.</p>
+<h2 id="layout-messages"><a class="header" href="#layout-messages">Layout messages</a></h2>
+<ul>
+<li><code>M-&lt;Space&gt;</code> — next layout</li>
+<li><code>M-C-h</code> / <code>M-C-l</code> — shrink / expand the master area</li>
+<li><code>M-C-j</code> / <code>M-C-k</code> — mirror shrink / expand</li>
+<li><code>M-S-j</code> / <code>M-S-k</code> — arrange / de-arrange windows (WindowArranger)</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="manage-hooks"><a class="header" href="#manage-hooks">Manage Hooks</a></h1>
+<p>Manage hooks decide how each new window is placed and floated. Defined in
+<code>lib/ManageHooks.hs</code> and composed in <code>xmonad.hs:38</code>.</p>
+<h2 id="composition-in-xmonadhs"><a class="header" href="#composition-in-xmonadhs">Composition in <code>xmonad.hs</code></a></h2>
+<pre><code class="language-haskell">manageHook = (isFullscreen --&gt; doFullFloat) &lt;+&gt; myManageHook
+             &lt;+&gt; manageHook desktopConfig &lt;+&gt; manageDocks
+</code></pre>
+<ol>
+<li><strong><code>isFullscreen --&gt; doFullFloat</code></strong> — any window requesting fullscreen is
+fully floated.</li>
+<li><strong><code>myManageHook</code></strong> — the custom rules below.</li>
+<li><strong><code>manageHook desktopConfig</code></strong> — desktop defaults.</li>
+<li><strong><code>manageDocks</code></strong> — keeps the status bar / dock windows managed.</li>
+</ol>
+<h2 id="mymanagehook"><a class="header" href="#mymanagehook"><code>myManageHook</code></a></h2>
+<pre><code class="language-haskell">myManageHook =
+  composeAll
+    [namedScratchpadManageHook myScratchPads]  -- must be first
+    &lt;+&gt; myManageHook'
+</code></pre>
+<p>The scratchpad hook runs <strong>first</strong> so scratchpad windows are managed before
+the placement rule below moves them.</p>
+<h2 id="mymanagehook-1"><a class="header" href="#mymanagehook-1"><code>myManageHook'</code></a></h2>
+<pre><code class="language-haskell">placeHook $ fixed (0.5, 0.5)
+</code></pre>
+<p>Every <strong>floating</strong> window is placed at the <strong>center</strong> of the screen
+(<code>XMonad.Hooks.Place</code>).</p>
+<h3 id="floating-rules"><a class="header" href="#floating-rules">Floating rules</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Match</th><th>Rule</th></tr>
+</thead>
+<tbody>
+<tr><td><code>className =? "ffplay"</code></td><td>Float</td></tr>
+<tr><td><code>appName =? "feh"</code></td><td>Float (image viewer)</td></tr>
+<tr><td><code>className =? "mpv"</code></td><td>Float (video player)</td></tr>
+<tr><td><code>title =? "gitk"</code></td><td>Float</td></tr>
+<tr><td><code>className =? "JDownloader"</code></td><td>Float</td></tr>
+<tr><td><code>className =? "Yad"</code></td><td>Float (dialog toolkit)</td></tr>
+<tr><td><code>className =? "ripdrag"</code></td><td>Float</td></tr>
+<tr><td><code>className =? "firefox"</code> <strong>and</strong> <code>appName =? "Places"</code></td><td>Float</td></tr>
+<tr><td><code>className =? "firefox"</code> <strong>and</strong> <code>resource =? "Dialog"</code></td><td>Float</td></tr>
+<tr><td><code>className =? "firefox"</code> <strong>and</strong> <code>title =? "About Mozilla Firefox"</code></td><td>Float</td></tr>
+</tbody>
+</table>
+</div>
+<p>These cover media players, image viewers, download managers, and Firefox
+popup/dialog windows, all of which benefit from floating instead of being
+tiled.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="scratchpads-1"><a class="header" href="#scratchpads-1">Scratchpads</a></h1>
+<p>Three named scratchpads are defined in <code>lib/Scratchpads.hs</code> and registered via
+<code>namedScratchpadManageHook</code> in the manage hook.</p>
+<h2 id="the-scratchpads"><a class="header" href="#the-scratchpads">The scratchpads</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Name</th><th>Toggle key</th><th>App</th></tr>
+</thead>
+<tbody>
+<tr><td><code>terminal</code></td><td><code>M-u</code></td><td>WezTerm with class <code>scratchpad</code></td></tr>
+<tr><td><code>moc</code></td><td><code>M-a</code></td><td>WezTerm running <code>mocp</code>, class <code>moc</code></td></tr>
+<tr><td><code>easyeffects</code></td><td><code>M-p</code></td><td>EasyEffects audio equalizer</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="definition-1"><a class="header" href="#definition-1">Definition</a></h2>
+<pre><code class="language-haskell">myScratchPads :: [NamedScratchpad]
+myScratchPads =
+  [ NS "terminal" spawnTerm findTerm manageTerm,
+    NS "moc" spawnMocp findMocp manageMocp,
+    NS "easyeffects" spawnEffects findEffects manageEffects
+  ]
+</code></pre>
+<p>Each <code>NS</code> entry has three parts:</p>
+<ol>
+<li><strong>spawn</strong> — the command that starts the app:
+<ul>
+<li><code>wezterm start --class scratchpad</code></li>
+<li><code>wezterm start --class=moc --always-new-process 'mocp'</code></li>
+<li><code>easyeffects</code></li>
+</ul>
+</li>
+<li><strong>find</strong> — the query that identifies the window:
+<ul>
+<li><code>resource =? "scratchpad"</code></li>
+<li><code>resource =? "moc"</code></li>
+<li><code>resource =? "easyeffects"</code></li>
+</ul>
+</li>
+<li><strong>manage</strong> — how to float it:</li>
+</ol>
+<pre><code class="language-haskell">manageTerm  = customFloating $ W.RationalRect x y w h
+manageMocp  = customFloating $ W.RationalRect x y w h
+manageEffects = customFloating $ W.RationalRect x y w h
+</code></pre>
+<h2 id="geometry"><a class="header" href="#geometry">Geometry</a></h2>
+<p>All three scratchpads share the same floating rectangle, defined by:</p>
+<pre><code class="language-haskell">x = 0.02
+y = 0.02
+w = 0.96
+h = 0.96
+</code></pre>
+<p>So each scratchpad floats at 2% from the top-left and covers <strong>96% of the
+screen</strong> — effectively a centered overlay window.</p>
+<h2 id="behavior"><a class="header" href="#behavior">Behavior</a></h2>
+<p>Pressing the toggle key repeatedly shows and hides the scratchpad. Because the
+scratchpad hook is first in <code>myManageHook</code> (see <a href="#manage-hooks">Manage Hooks</a>),
+these windows are not re-centered by the <code>placeHook</code> rule.</p>
+<p>The scratchpad workspace shows up as <strong>NSP</strong> in xmobar’s workspace list (see
+<a href="#workspaces">Workspaces</a> and <a href="#xmobar">Xmobar</a>).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="startup-hooks"><a class="header" href="#startup-hooks">Startup Hooks</a></h1>
+<p>The startup hook is defined in <code>lib/StartupHooks.hs</code> and runs once when XMonad
+starts. Each command is run with <code>spawnOnce</code>, so it only executes a single time
+per session.</p>
+<h2 id="what-starts-at-launch"><a class="header" href="#what-starts-at-launch">What starts at launch</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><code>setWMName "LG3D"</code></td><td>Declare the <code>LG3D</code> WM name so Java apps (e.g. JDownloader) render correctly</td></tr>
+<tr><td><code>stalonetray</code></td><td>System tray</td></tr>
+<tr><td><code>dropbox</code></td><td>Dropbox daemon</td></tr>
+<tr><td><code>sleep 20; nm-applet --indicator</code></td><td>NetworkManager applet (delayed 20 s so the tray is up first)</td></tr>
+<tr><td><code>numlockx on</code></td><td>Enable Num Lock</td></tr>
+<tr><td><code>nitrogen --restore &amp;</code></td><td>Restore the wallpaper</td></tr>
+<tr><td><code>setxkbmap es</code></td><td>Set the Spanish keyboard layout</td></tr>
+<tr><td><code>xsetroot -cursor_name left_ptr</code></td><td>Set the pointer cursor theme</td></tr>
+<tr><td><code>$HOME/.scripts/mouse_accel</code></td><td>Apply the user’s mouse acceleration profile</td></tr>
+<tr><td><code>nvidia-settings -a "[gpu:0]/GpuPowerMizerMode=1"</code></td><td>Force the NVIDIA GPU to max performance (<code>GpuPowerMizerMode=1</code>)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="source"><a class="header" href="#source">Source</a></h2>
+<pre><code class="language-haskell">myStartupHook :: XMonad.Core.X ()
+myStartupHook = do
+  setWMName "LG3D"
+  spawnOnce "stalonetray"
+  spawnOnce "dropbox"
+  spawnOnce "sleep 20; nm-applet --indicator"
+  spawnOnce "numlockx on"
+  spawnOnce "nitrogen --restore &amp;"
+  spawnOnce "setxkbmap es"
+  spawnOnce "xsetroot -cursor_name left_ptr"
+  spawnOnce "$HOME/.scripts/mouse_accel"
+  spawnOnce "nvidia-settings -a \"[gpu:0]/GpuPowerMizerMode=1\""
+</code></pre>
+<h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
+<ul>
+<li><strong><code>setWMName "LG3D"</code></strong> is required for Java Swing/AWT applications under
+reparenting window managers; without it Java windows may fail to show.</li>
+<li><strong><code>nvidia-settings</code></strong> disables the GPU’s dynamic power management so it runs
+at full clock; useful for gaming/video but increases power draw.</li>
+<li>The 20-second delay on <code>nm-applet</code> gives the tray (stalonetray) time to
+appear so the applet’s icon is not dropped.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="xmobar"><a class="header" href="#xmobar">Xmobar</a></h1>
+<p>The status bar is <strong>xmobar</strong>, built from vendored source and configured in
+<code>xmobarrc.hs</code>. It is spawned from <code>xmonad.hs:34</code>:</p>
+<pre><code class="language-haskell">xmproc &lt;- spawnPipe "xmobar $HOME/.config/xmonad/xmobarrc.hs"
+</code></pre>
+<p>The <code>logHook</code> (in <code>xmonad.hs:39-64</code>) writes piped workspace/layout info via
+<code>UnsafeStdinReader</code>.</p>
+<h2 id="window--look"><a class="header" href="#window--look">Window &amp; look</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>Font</td><td>FiraCode Nerd Font Bold Normal 11.5</td></tr>
+<tr><td>Additional fonts</td><td>FiraCode Nerd Font at 12, 15, 20, 12.7 (for fn=0..4 icons)</td></tr>
+<tr><td>Background</td><td><code>#f5ebc9</code> at alpha 75 (translucent)</td></tr>
+<tr><td>Border</td><td><code>FullBM 0</code>, color <code>#242424</code>, width 0</td></tr>
+<tr><td>Position</td><td>Static 1920x29 at (0,0)</td></tr>
+<tr><td><code>lowerOnStart</code></td><td>True</td></tr>
+<tr><td><code>hideOnStart</code></td><td>False</td></tr>
+<tr><td><code>allDesktops</code> / <code>persistent</code></td><td>True</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="commands--data-sources"><a class="header" href="#commands--data-sources">Commands / data sources</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Command</th><th>Interval</th><th>Data</th></tr>
+</thead>
+<tbody>
+<tr><td><code>Com battery</code></td><td>10 s</td><td>Custom battery script (icon)</td></tr>
+<tr><td><code>BatteryP BAT1</code></td><td>10 s</td><td>Built-in battery monitor with low/high thresholds</td></tr>
+<tr><td><code>Date</code></td><td>10 s</td><td>Clock with calendar icon</td></tr>
+<tr><td><code>Cpu</code></td><td>10 s</td><td>CPU usage with high-threshold coloring</td></tr>
+<tr><td><code>Com mem</code></td><td>10 s</td><td>Memory + GPU usage script</td></tr>
+<tr><td><code>Com volume</code></td><td>1 s</td><td>PulseAudio volume/mute script</td></tr>
+<tr><td><code>Com updates</code></td><td>600 s</td><td>Package update counter script</td></tr>
+<tr><td><code>Com moc</code></td><td>5 s</td><td>Music player now-playing script</td></tr>
+<tr><td><code>Com weather</code></td><td>200 s</td><td>OpenWeatherMap current conditions</td></tr>
+<tr><td><code>Com padding</code></td><td>1 s</td><td>Tray padding icon (matches stalonetray width)</td></tr>
+<tr><td><code>Com headset</code></td><td>5 s</td><td>Bluetooth headset status</td></tr>
+<tr><td><code>Com disk</code></td><td>10 s</td><td>Disk usage for <code>/</code> and home</td></tr>
+<tr><td><code>Com vpn</code></td><td>10 s</td><td>VPN interface detection</td></tr>
+<tr><td><code>Run Locks</code></td><td>—</td><td>Workspace lock state (built-in)</td></tr>
+<tr><td><code>UnsafeStdinReader</code></td><td>—</td><td>Piped workspace + layout names</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="template"><a class="header" href="#template">Template</a></h2>
+<p>The bar template (<code>xmobarrc.hs:42</code>) is split at <code>}{</code> into left and right
+sections:</p>
+<p><strong>Left:</strong> Haskell logo (<code>fn=3</code> 20pt Nerd icon), then <code>%UnsafeStdinReader%</code>
+(workspaces + current layout), then the music player info in yellow.</p>
+<p><strong>Right (in order):</strong> weather, date, VPN, locks, headset, updates, volume,
+disk, CPU, memory, custom battery, built-in battery, then the tray padding.</p>
+<p>Each segment is styled with powerline-style arrow separators
+(<code>\57526</code>/<code>\57524</code>, <code>\57524</code>, <code>\57526</code>/<code>\57524</code>) and per-widget colors from
+<code>xmobar_scripts/colors</code>.</p>
+<h2 id="theming-via-xmobar_scriptscolors"><a class="header" href="#theming-via-xmobar_scriptscolors">Theming via <code>xmobar_scripts/colors</code></a></h2>
+<p>The scripts source this file for their palette:</p>
+<pre><code class="language-bash">bg="#242424"      # dark background used behind icons
+fg="#386eab"      # blue (default accent)
+fgAlt="#8d8f18"   # yellow-green (accent alt)
+fgYellow="#db9a27"# amber (warnings)
+fgRed="#db3e2c"   # red (low battery, mute, VPN off, etc.)
+songName="#b04c0b"# orange-brown (song titles)
+textColor="#e7d7ad" # light cream text
+</code></pre>
+<h2 id="workspace--layout-rendering"><a class="header" href="#workspace--layout-rendering">Workspace / layout rendering</a></h2>
+<p><code>Workspaces.hs</code> wraps each workspace in an <code>&lt;action&gt;</code> (click to switch), and
+<code>Layouts.hs</code> names each layout with an icon. The <code>ppCurrent</code>/<code>ppHidden</code>
+formatters in <code>xmonad.hs</code> color the workspace labels and give the current one
+a bottom border, with a special treatment for the <code>NSP</code> scratchpad workspace:</p>
+<ul>
+<li><code>NSP</code> is always shown as <code>◤ NSP ◥</code> in light-on-dark regardless of state.</li>
+<li>Current workspace: <code>#8d8f18</code> fill + 3 px bottom border.</li>
+<li>Hidden with windows: <code>#db3e2c</code>.</li>
+<li>Empty hidden: <code>#e7d7ad</code>.</li>
+<li>Urgent: wrapped in <code>!</code> on dark background.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="xmobar-scripts"><a class="header" href="#xmobar-scripts">Xmobar Scripts</a></h1>
+<p>The <code>xmobar_scripts/</code> directory holds bash scripts that produce the xmobar
+markup for each status widget. All of them <code>source</code> the shared <code>colors</code> file
+for the theme palette.</p>
+<h2 id="colors"><a class="header" href="#colors"><code>colors</code></a></h2>
+<p>Shared palette sourced by every script:</p>
+<pre><code class="language-bash">bg="#242424"        # dark icon background
+fg="#386eab"        # blue accent
+fgAlt="#8d8f18"     # yellow-green accent
+fgYellow="#db9a27"  # amber / warning
+fgRed="#db3e2c"     # red / alarm
+songName="#b04c0b"  # song text
+textColor="#e7d7ad" # light text
+</code></pre>
+<h2 id="battery"><a class="header" href="#battery"><code>battery</code></a></h2>
+<p>Custom battery widget. Reads <code>acpi</code> for percentage and charge state.</p>
+<ul>
+<li><strong>Charging:</strong> shows a battery glyph (full→empty <code>\uf240</code>-<code>\uf244</code> based on
+percent) plus a plug icon (<code>\ueb2d</code>).</li>
+<li><strong>Discharging:</strong> shows only the battery glyph.</li>
+<li>Wrapped in a powerline arrow with <code>bg</code> as the fill.</li>
+</ul>
+<p>Run from xmobar every 10 s.</p>
+<h2 id="volume"><a class="header" href="#volume"><code>volume</code></a></h2>
+<p>PulseAudio volume widget (<code>pamixer</code>).</p>
+<ul>
+<li><strong>Unmuted:</strong> speaker icon (<code>U+F028</code>) + percentage in blue (<code>fg</code>).</li>
+<li><strong>Muted:</strong> mute icon (<code>U+FA80</code>) colored red with the text <code>Mute</code>.</li>
+<li>Low/mid/high volume all use the speaker icon; only the mute state changes.</li>
+</ul>
+<p>Run every 1 s (responsive to volume changes).</p>
+<h2 id="mem"><a class="header" href="#mem"><code>mem</code></a></h2>
+<p>Memory widget. Two modes:</p>
+<ul>
+<li><strong>Bar mode</strong> (no args): RAM used percent (from <code>free</code>) with a memory icon
+(<code>U+EFC5</code>), plus <strong>GPU memory usage</strong> via <code>nvidia-smi</code> (colored red when
+≥75%).</li>
+<li><strong><code>--details</code> mode:</strong> pops up a replaceable notification
+(<code>notify-send.sh -R /tmp/id_file</code>) for 3 s listing RAM, swap, the top 20
+processes by memory, and their sizes in MiB.</li>
+</ul>
+<p>Bound to <code>M-m</code> for the details notification.</p>
+<h2 id="disk"><a class="header" href="#disk"><code>disk</code></a></h2>
+<p>Disk usage widget. Parses <code>df -hT</code>:</p>
+<ul>
+<li><code>/</code> (root, the <code>ext4</code> <code>/srv</code> mount) shown with a drive icon</li>
+<li>home partition shown with a disk icon</li>
+<li>Wrapped in blue with powerline arrows.</li>
+</ul>
+<p>Run every 10 s.</p>
+<h2 id="updates"><a class="header" href="#updates"><code>updates</code></a></h2>
+<p>Package update counter. Two modes:</p>
+<ul>
+<li><strong>Bar mode</strong> (no args): counts updates from <code>checkupdates</code> (Arch repos),
+<code>yay -Qua</code> (AUR), and optionally a <strong>XanMod kernel</strong> update check against
+<code>xanmod.org</code>. If using the LTS kernel (<code>uname -r | grep lts</code>), the XanMod
+check is skipped. Shows a check icon (<code>U+F14A</code>) in green when up-to-date, or
+a warning triangle (<code>U+F071</code>) in amber with the count.</li>
+<li><strong><code>updates</code> mode:</strong> notifies whether the system is up to date or lists the
+pending updates (reads <code>/tmp/updates</code>). Bound to <code>M-S-u</code>.</li>
+</ul>
+<p>Run every 600 s.</p>
+<h2 id="weather"><a class="header" href="#weather"><code>weather</code></a></h2>
+<p>OpenWeatherMap widget for <strong>Córdoba</strong> (<code>id=3860259</code>, metric units). The API
+key is read from <code>apikey</code>. Two modes:</p>
+<ul>
+<li><strong>Bar mode:</strong> current temperature + a condition icon (clear, clouds, rain,
+thunder, snow, mist, etc.).</li>
+<li><strong><code>extended</code> mode:</strong> notification with current conditions and the 3-hour
+forecast (temp, description, feels-like, wind, humidity), plus an action
+button linking to openweathermap.org. Bound to <code>M-w</code>.</li>
+</ul>
+<p>Run every 200 s. Forecast data is cached in <code>/tmp/weather</code>.</p>
+<h2 id="headset"><a class="header" href="#headset"><code>headset</code></a></h2>
+<p>Bluetooth headset indicator. Queries <code>bluetoothctl info</code> for <code>Connected</code>.</p>
+<ul>
+<li>Connected: headphone glyph (<code>U+F02CB</code>) in green-ish (<code>fgAlt</code>).</li>
+<li>Disconnected: muted headphone glyph (<code>U+F07CE</code>) in red.</li>
+</ul>
+<p>Run every 5 s. The matching <code>M-S-b</code> binding toggles the headset via
+<code>~/.scripts/bt_headset_toggle</code>.</p>
+<h2 id="moc"><a class="header" href="#moc"><code>moc</code></a></h2>
+<p>Now-playing widget for the <strong>MOC</strong> music player. Reads <code>mocp -Q</code>:</p>
+<ul>
+<li>If a track is playing, shows <code>song — album</code>, truncated to ~15 chars with
+<code>...</code> when long, plus elapsed/total time.</li>
+<li>If stopped, shows nothing (the moc block is hidden).</li>
+<li>If passed <code>moc</code> as an argument, raises a replaceable notification with the
+song name (used by the <code>M-a</code> scratchpad flow).</li>
+</ul>
+<p>Run every 5 s; displayed in amber (<code>#db9a27</code>) in the template.</p>
+<h2 id="vpn"><a class="header" href="#vpn"><code>vpn</code></a></h2>
+<p>VPN indicator. Looks for <code>tun</code> or <code>wg0</code> interfaces in <code>ip a</code>:</p>
+<ul>
+<li>Present: <strong>VPN</strong> label in <code>fgAlt</code> (green-ish).</li>
+<li>Absent: <strong>VPN</strong> label in red.</li>
+</ul>
+<p>Run every 10 s.</p>
+<h2 id="padding"><a class="header" href="#padding"><code>padding</code></a></h2>
+<p>Systray padding. Reads the stalonetray window width via
+<code>xprop -name stalonetray</code>, generates an XPM icon of that width (transparent
+except for 4 solid rows to match the bar), and outputs an <code>&lt;icon=.../&gt;</code> tag so
+the bar does not overlap the system tray. Height comes from the
+<code>stalonetrayrc</code> <code>icon_size</code> setting. Icon file cached in <code>/tmp/</code>.</p>
+<p>Run every 1 s so the padding tracks tray size changes.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="development"><a class="header" href="#development">Development</a></h1>
+<p>This section covers the build, reload, and bootstrap scripts that ship with
+the configuration.</p>
+<h2 id="toolchain-1"><a class="header" href="#toolchain-1">Toolchain</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tool</th><th>Version</th></tr>
+</thead>
+<tbody>
+<tr><td>GHC</td><td>9.4.8</td></tr>
+<tr><td>cabal</td><td>3.10.3.0</td></tr>
+<tr><td>HLS</td><td>2.9.0.1</td></tr>
+<tr><td>Platform</td><td>Arch Linux (via ghcup)</td></tr>
+<tr><td>mdbook</td><td>0.5.4 (for this documentation)</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="build"><a class="header" href="#build"><code>./build</code></a></h2>
+<pre><code class="language-sh">cabal build
+</code></pre>
+<p>Builds the whole multi-package project. Requires the toolchain from
+<code>setup_env</code> to already be installed.</p>
+<h2 id="recompile"><a class="header" href="#recompile"><code>./recompile</code></a></h2>
+<p>Rebuilds from source and hot-restarts XMonad, then refreshes the tray apps:</p>
+<pre><code class="language-sh">xmonad --recompile &amp;&amp; xmonad --restart
+pkill stalonetray
+pkill nm-applet
+stalonetray&amp; disown; nm-applet --indicator &amp; disown
+</code></pre>
+<p>Bound to <code>M-S-r</code>. The tray and NetworkManager applet are restarted so their
+icons come back after the restart.</p>
+<h2 id="setup_env"><a class="header" href="#setup_env"><code>./setup_env</code></a></h2>
+<p>One-time bootstrap script (idempotent-ish; see <code>clean_env</code> for the reverse).
+Runs in this order:</p>
+<ol>
+<li><strong><code>clone_repositories</code></strong> — clones upstream sources:
+<ul>
+<li><code>https://github.com/xmonad/xmonad</code></li>
+<li><code>https://github.com/xmonad/xmonad-contrib</code></li>
+<li><code>https://codeberg.org/xmobar/xmobar.git</code>, then checks out tag <strong>0.50</strong>.</li>
+</ul>
+</li>
+<li><strong><code>setup_ghcup</code></strong> — installs <code>ghcup-hs-bin</code> via <code>yay</code> if missing, then
+<code>ghcup install ghc 9.4.8</code>, <code>cabal 3.10.3.0</code>, <code>hls 2.9.0.1</code>.</li>
+<li><strong><code>copy_ghc_executables</code></strong> — symlinks the ghcup GHC binaries into
+<code>/usr/bin/</code> (<code>ghc</code>, <code>ghci</code>, <code>ghc-pkg</code>, <code>hsc2hs</code>).</li>
+<li><strong><code>create_project_file</code></strong> — writes <code>cabal.project</code>:
+<code>packages: ./*.cabal xmonad/xmonad.cabal xmonad-contrib/xmonad-contrib.cabal xmobar/xmobar.cabal</code></li>
+<li><strong><code>create_cabal_file</code></strong> — writes <code>xmonad-config.cabal</code> with <code>main-is: xmonad.hs</code>, <code>hs-source-dirs: . lib</code>, the 7 lib modules under
+<code>other-modules</code>, and <code>-Wall</code>.</li>
+<li><strong><code>install_xmonad_xmobar</code></strong> — <code>cabal update</code>, then installs xmonad and the
+libs into the config’s package env, then installs xmobar into
+<code>~/.config/xmobar</code> with flags
+<code>with_xpm with_xrender -with_weather -with_rtsopts</code>.</li>
+<li><strong><code>copy_xmonad_executables</code></strong> — copies <code>xmonad</code> and <code>xmobar</code> from
+<code>~/.local/bin/</code> into <code>/usr/bin/</code>.</li>
+<li><strong><code>create_build_file</code></strong> — writes the <code>build</code> wrapper.</li>
+<li><strong><code>recompile</code></strong> — ensures <code>~/.cache/xmonad</code>, runs
+<code>/usr/bin/xmonad --recompile</code>, symlinks the freshly built
+<code>xmonad-config</code> binary into <code>~/.cache/xmonad/xmonad-x86_64-linux</code>, then
+restarts.</li>
+<li><strong><code>add_hie_file</code></strong> — writes <code>hie.yaml</code> pointing the HLS cradle at the
+<code>xmonad-config:exe:xmonad-config</code> component.</li>
+<li><strong><code>create_desktop_file</code></strong> — installs an XMonad entry into
+<code>/usr/share/xsessions/xmonad.desktop</code> so it appears in the display manager
+session list.</li>
+</ol>
+<h2 id="clean_env"><a class="header" href="#clean_env"><code>./clean_env</code></a></h2>
+<p>Removes all traces of the setup:</p>
+<ul>
+<li><code>cabal clean</code> (if cabal exists).</li>
+<li>Removes GHC 9.4.8, cabal 3.10.3.0, and HLS 2.9.0.1 from ghcup.</li>
+<li>Deletes <code>/usr/share/xsessions/xmonad.desktop</code>, <code>/usr/bin/ghc*</code>,
+<code>/usr/bin/hsc2hs</code>, <code>/usr/bin/xmonad</code>, <code>/usr/bin/xmobar</code>.</li>
+<li>Deletes the generated project files (<code>.ghc*</code>, <code>*.cabal</code>, <code>build</code>,
+<code>cabal.project</code>, <code>hie.yaml</code>, <code>dist-newstyle/</code>) and the vendored repos
+(<code>xmobar</code>, <code>xmonad-contrib</code>, <code>xmonad</code>).</li>
+<li>Removes <code>~/.local/bin/xmo*</code>, <code>~/.cache/cabal</code>, <code>~/.cache/xmonad</code>,
+<code>~/.config/cabal</code>, <code>~/.local/share/xmonad</code>, <code>~/.local/state/cabal</code>,
+<code>~/.config/ghc</code>, and <code>~/.ghcup</code> itself.</li>
+</ul>
+<h2 id="project-files"><a class="header" href="#project-files">Project files</a></h2>
+<ul>
+<li><strong><code>cabal.project</code></strong> — single line referencing all four packages.</li>
+<li><strong><code>xmonad-config.cabal</code></strong> — the config’s own cabal file (declares the
+executable and its modules).</li>
+<li><strong><code>hie.yaml</code></strong> — HLS cradle for language-server-based editing.</li>
+<li><strong><code>GREETD_SETUP.md</code></strong> — notes on greeting/greetd display manager setup
+(reference material only).</li>
+<li><strong><code>.ghc.environment.x86_64-linux-9.4.8</code></strong> — package environment created by
+<code>cabal install --package-env</code>.</li>
+</ul>
+<h2 id="editing-workflow"><a class="header" href="#editing-workflow">Editing workflow</a></h2>
+<ul>
+<li>Make a change in <code>lib/*.hs</code> or <code>xmonad.hs</code>.</li>
+<li>Run <code>./recompile</code> (or press <code>M-S-r</code>) to rebuild and restart.</li>
+<li>The bar (<code>xmobarrc.hs</code>) and scripts (<code>xmobar_scripts/</code>) are read live —
+xmobar restarts when XMonad restarts.</li>
+</ul>
+<h2 id="building-this-documentation"><a class="header" href="#building-this-documentation">Building this documentation</a></h2>
+<pre><code class="language-sh">mdbook build docs     # renders to docs/book/
+mdbook serve docs     # local preview at http://localhost:3000
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>
