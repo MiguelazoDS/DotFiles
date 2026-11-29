@@ -51,6 +51,24 @@ function git_commit {
     git -c user.name=xanmod-build -c user.email=xanmod-build@local commit -q -m "$1" || die "git commit failed: $1"
 }
 
+# Locate the modprobed-db module list used by localmodconfig. Prefer the DBPATH
+# from the modprobed-db config, fall back to the historical default location,
+# and print nothing if neither exists (streamline_config.pl then uses the live
+# `lsmod` output).
+function modprobe_db_path {
+    local conf="$HOME/.config/modprobed-db/modprobed-db.conf"
+    local dbpath db
+    if [ -r "$conf" ]; then
+        dbpath="$(sed -n 's/^DBPATH="\(.*\)"/\1/p' "$conf")"
+        if [ -n "$dbpath" ] && [ -r "$dbpath/modprobed.db" ]; then
+            printf '%s/modprobed.db' "$dbpath"
+            return
+        fi
+    fi
+    db="$HOME/.config/modprobed.db"
+    [ -r "$db" ] && printf '%s' "$db"
+}
+
 # Download and extract the full vanilla kernel tarball; init git baseline.
 function fetch_full_vanilla {
     local base="$1" kmajor="${1%%.*}" tname tarball
@@ -180,9 +198,22 @@ function apply_xanmod_patch {
     printf "xanmod patch applied\n"
 }
 
+# Remove the in-tree usr/include staging directory. `sudo make headers_install`
+# regenerates it as root, so git clean cannot remove it; use sudo only when
+# root-owned files are actually present.
+function clean_headers_staging {
+    [ -d "$KERNEL_DIR/usr/include" ] || return 0
+    if find "$KERNEL_DIR/usr/include" ! -user "$USER" -print -quit | grep -q .; then
+        sudo rm -rf "$KERNEL_DIR/usr/include" >/dev/null 2>&1 || die "failed to remove root-owned usr/include"
+    else
+        rm -rf "$KERNEL_DIR/usr/include" >/dev/null 2>&1 || die "failed to remove usr/include"
+    fi
+}
+
 # Revert the xanmod patch to restore the clean vanilla tree.
 function revert_to_vanilla {
     printf "\nReverting xanmod patch to clean vanilla\n"
+    clean_headers_staging
     git checkout -- . || die "git checkout failed"
     git clean -fdx || die "git clean failed"
 }
@@ -261,9 +292,20 @@ function build_and_install {
         sudo bash -c ""   # cache sudo credentials before the long build
     fi
 
+    clean_headers_staging   # drop root-owned leftovers from a prior headers_install
+
     # Build
     make olddefconfig
-    make LSMOD="$HOME"/.config/modprobed.db localmodconfig
+    local -a lsmod_arg=()
+    local db
+    db="$(modprobe_db_path)"
+    if [ -n "$db" ]; then
+        lsmod_arg=(LSMOD="$db")
+        printf "localmodconfig using module list: %s\n" "$db"
+    else
+        printf "localmodconfig: no modprobed db found; using live lsmod\n"
+    fi
+    make "${lsmod_arg[@]}" localmodconfig || die "localmodconfig failed"
     enable_nvme
     enable_lz4
 
