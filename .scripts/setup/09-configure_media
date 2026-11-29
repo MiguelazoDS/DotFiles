@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+yay -Syy alsa-utils bluez bluez-utils calf easyeffects ffmpegthumbnailer ffmpegthumbs flameshot-old feh gwenview lsp-plugins mediainfo moc mp3gain mpv mtn pamixer pavucontrol pipewire-alsa pipewire-pulse python-pynvim yt-dlp --noconfirm
+
+sudo sed -i 's/#AutoEnable=true/AutoEnable=true/' /etc/bluetooth/main.conf
+systemctl enable --now bluetooth.service
+systemctl --user enable --now pipewire.service
+

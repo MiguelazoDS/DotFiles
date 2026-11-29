@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+yay -Syy ansible-language-server bash-language-server bashdb bear biber clang cmake cmake-language-server efm-langserver firefox flow-bin gdb haskell-language-server libreoffice-still lua-language-server masterpdfeditor-free mupdf neovim-remote npm openssh pyright tailwindcss-language-server vscode-langservers-extracted yaml-language-server --noconfirm

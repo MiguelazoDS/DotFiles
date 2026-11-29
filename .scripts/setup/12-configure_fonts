@@ -4,13 +4,7 @@
 
 set x
 
-yay -S noto-fonts noto-fonts-cjk noto-color-emoji-fontconfig noto-fonts-extra ttf-liberation ttf-dejavu ttf-roboto ttf-symbola ttf-jetbrains-mono ttf-fira-code ttf-hack adobe-source-code-pro-fonts --noconfirm
-
-echo "Xft.lcdfilter: lcddefault" >> ~/.Xresources
-echo "Xft.hintstyle: hintslight" >> ~/.Xresources
-echo "Xft.hinting: 1" >> ~/.Xresources
-echo "Xft.antialias: 1" >> ~/.Xresources
-echo "Xft.rgba: rgb" >> ~/.Xresources
+yay -Syy adobe-source-code-pro-fonts adobe-source-han-sans-cn-fonts adobe-source-han-sans-jp-fonts adobe-source-han-sans-kr-fonts nerd-fonts-complete-starship noto-color-emoji-fontconfig noto-fonts noto-fonts-cjk noto-fonts-extra ttf-amiri ttf-dejavu ttf-fira-code ttf-freebanglafont ttf-hack ttf-indic-otf ttf-jetbrains-mono ttf-liberation ttf-roboto ttf-symbola wqy-microhei ttf-nerd-fonts-meta --noconfirm
 
 xrdb -merge ~/.Xresources
 

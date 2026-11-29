@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+yay -S docker docker-buildx docker-compose visual-studio-code-bin vagrant virtualbox virtualbox-host-dkms virtualbox-guest-iso openvpn openvpn-update-resolv-conf-git slack-desktop --noconfirm
+
+sudo groupadd docker
+sudo usermod -aG docker $USER
+
+sudo bash -c 'echo "* 192.168.33.0/24" > /etc/vbox/networks.conf'

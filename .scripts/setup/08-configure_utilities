@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+yay -Syy acpi betterlockscreen exfatprogs cpupower cronie diff-so-fancy downgrade dropbox fzf gperftools grub-btrfs gzip highlight htop imagemagick intel-ucode jq mate-notification-daemon modprobed-db network-manager-applet nitrogen notify-send.sh numlockx openssh p7zip pacman-contrib pcmanfm preload profile-sync-daemon python-pynvim rar ripgrep rofi snap-pac snap-pac-grub snapper speedtest-cli stalonetray tlp trash-cli ufw unzip w3m xdotool yarn yazi zip zplug --noconfirm
+
+# Enable services
+systemctl enable --now cronie.service
+systemctl enable --now systemd-oomd.service
+systemctl enable --now preload.service
+systemctl --user enable --now psd.service
+
