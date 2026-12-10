@@ -2,12 +2,17 @@
 
 recompile=$HOME/.config/xmonad/recompile
 
-function update {
+function take_snapshot {
     sudo snapper --no-dbus -c root create -d "Before upgrade"
+}
+
+function update {
+    take_snapshot
     yay -Syy && yay -Syyu --devel --noconfirm; ${recompile} 2> /dev/null
 }
 
 function clean {
+    sudo rm -rf /var/cache/pacman/pkg/download-*
     yay -Sc --noconfirm
     temp=$(yay -Qtdq | tr '\n' ' ')
     if [ -n "$temp" ]; then
@@ -24,7 +29,7 @@ function clean {
 
 function ignore {
     pkgs="$(yay -Qsq "$1" | tr '\n' ',')"
-    sudo snapper --no-dbus -c root create -d "Before upgrade"
+    take_snapshot
     yay -Syyu --ignore $pkgs --devel --noconfirm; ${recompile} 2> /dev/null
 }
 
