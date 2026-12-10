@@ -6,7 +6,9 @@
 #   tarball re-downloads); upgrades apply the small cumulative XanMod patch.
 # - Parses the patch's vanilla base from its Makefile hunk and ensures the
 #   tree is at that base (kernel.org cumulative patches, or full tarball as
-#   fallback), then builds and reverts the tree to clean vanilla.
+#   fallback), then builds. The tree is reset to clean vanilla at the start
+#   of the next build (not at the end) so the installed kernel keeps a usable
+#   build tree for DKMS.
 # - ccache is path-independent (CCACHE_BASEDIR + CCACHE_NOHASHDIR) so warm
 #   rebuilds hit the cache; without this the changing build dir caused 100%
 #   cache misses.
@@ -155,9 +157,8 @@ function setup_tree {
     fi
     cd "$KERNEL_DIR" || die "cannot cd $KERNEL_DIR"
     if ! tree_is_clean_vanilla; then
-        printf "\nTree not clean (leftover state); resetting from vanilla %s\n" "$base"
-        fetch_full_vanilla "$base"
-        return
+        printf "\nTree not clean (leftover state); resetting to vanilla\n"
+        revert_to_vanilla
     fi
     local cur
     cur="$(tree_version)"
@@ -334,8 +335,8 @@ function build_and_install {
     fi
 
     sudo snapper --no-dbus -c root create -d "Before installing Xanmod kernel"
-    nvidia_version="$(nvidia-smi | awk '/NVIDIA-SMI/ {printf $3}')"
-    vboxhost_version="$(virtualbox --help | head -n 1 | sed 's/.*v\([0-9]*\)/\1/')_OSE"
+    nvidia_version="$(dkms status nvidia | sed -n 's|^nvidia/\([^,]*\),.*|\1|p' | head -n1)"
+    vboxhost_version="$(dkms status vboxhost | sed -n 's|^vboxhost/\([^,]*\),.*|\1|p' | head -n1)"
     xanmod_version=$(grep -E "(VERSION =.*|PATCHLEVEL =.*|SUBLEVEL =.*)" Makefile | head -n 3 | grep -E -o '[0-9]*' | tr '\n' '.')
     xanmod_version=${xanmod_version:0:-1}$(cat localversion)
     version="$(echo $xanmod_version | cut -d '-' -f 1 | sed 's/\.//g')"
@@ -388,6 +389,5 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
     rm -f "$pfile" "${pfile%.xz}"
     configure_xanmod
     build_and_install
-    revert_to_vanilla
     printf "\nDone. Reboot to use %s\n" "$release"
 fi
