@@ -12,30 +12,32 @@ image_bound = [ 10000, 10000 ]
 
 [opener]
 media = [
-  { run = 'mpv "$@"', orphan = true, for = "unix" }
+  { run = 'mpv %s', orphan = true, for = "unix" }
 ]
 text = [
-  { run = 'nvim "$@"', block = true, for = "unix" }
+  { run = 'nvim %s', block = true, for = "unix" }
 ]
 pdf = [
-  { run = 'masterpdfeditor4 "$@"', orphan = true, for = "unix" }
+  { run = 'masterpdfeditor4 %s', orphan = true, for = "unix" }
 ]
 image = [
-  { run = 'feh -d -g "1280x768" -. -B "#000000" --start-at "$@"', orphan = true, for = "unix" }
+  { run = 'feh -d -g "1280x768" -. -B "#000000" --start-at %s', orphan = true, for = "unix" }
 ]
 docs = [
-  { run = 'libreoffice "$@"', orphan = true, for = "unix" }
+  { run = 'libreoffice %s', orphan = true, for = "unix" }
 ]
 
 [open]
 rules = [
   { mime = "text/*", use = "text" },
   { mime = "video/*", use = "media" },
-  { mime = "*.json", use = "text" },
-  { mime = "application/pdf", use = "pdf" }, # file --mime-type -b <pdf_file>
   { mime = "audio/*", use = "media" },
   { mime = "image/*", use = "image" },
-  { mime = "application/vnd.oasis.opendocument*", use = "docs" }
+  { mime = "application/pdf", use = "pdf" },
+  { mime = "application/json", use = "text" },
+  { mime = "application/oasis.opendocument*", use = "docs" },
+  { mime = "application/openxmlformats-officedocument*", use = "docs" },
+  { url = "*", use = "open" }
 ]
 
 # Some videos do have mime type audio
@@ -44,6 +46,6 @@ rules = [
 
 [plugin]
 prepend_previewers = [
-  { name = "*.mp4", run = "video" }
+  { mime = "video/*", run = "video" }
 ]
 
