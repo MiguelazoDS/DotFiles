@@ -1,2 +1,5 @@
 [flavor]
-dark = "tokyo-night"
+dark = "bluloco-dark"
+
+[app]
+overall = { bg = "reset" }

@@ -4,23 +4,16 @@ require("full-border"):setup {
   type = ui.Border.ROUNDED,
 }
 
-require("bookmarks"):setup({
-  last_directory = { enable = false, persist = false, mode = "dir" },
-  persist = "all",
-  desc_format = "full",
-  file_pick_mode = "hover",
-  custom_desc_input = false,
-  show_keys = false,
-  notify = {
-    enable = false,
-    timeout = 1,
-    message = {
-      new = "New bookmark '<key>' -> '<folder>'",
-      delete = "Deleted bookmark in '<key>'",
-      delete_all = "Deleted all bookmarks",
-    },
-  },
-})
+require("whoosh"):setup {
+  jump_notify = false,
+  keys = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  bookmarks_path = os.getenv("HOME") .. "/.config/yazi/plugins/whoosh.yazi/bookmarks",
+  home_alias_enabled = true,
+  path_truncate_enabled = false,
+  path_max_depth = 3,
+  fzf_path_truncate_enabled = false,
+  fzf_path_max_depth = 5,
+}
 
 require("relative-motions"):setup({
   show_numbers = "relative",
