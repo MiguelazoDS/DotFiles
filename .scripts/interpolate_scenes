@@ -1,10 +1,25 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 function usage {
-    printf "Usage: \n\t${0} [Options]\n"
+    printf "Usage: \n\t./${0} [Options]\n"
     printf "\nOptions: \n"
-    printf "\t-d <value> --directory <value>\t The directory containing upscaled scenes"
-    printf "\t-r <value> --rife_exp <value> \t The --exp parameter\n"
+    printf "\t-d <value> --directory <value>\n"
+    printf "\t-r <value> --rife <value>\n"
+}
+
+# Takes a number of N digits and fill the string with leading zeros up to 5.
+# Then creates a string 00xyz.png
+function get_filename {
+  local position=$1
+  local length=5
+  local suffix=".png"
+  str_length=${#position}
+  leading_zeros=$((length-str_length))
+  zeros_str=""
+  for i in $(seq 1 $leading_zeros); do
+    zeros_str+="0"
+  done
+  echo "$zeros_str$position$suffix"
 }
 
 if [ "$#" -lt 4 ]; then
@@ -34,74 +49,74 @@ do
             shift
             ;;
         * )
+            shift
             break
             ;;
     esac
 done
 
-grep "# Real-Time Intermediate Flow Estimation for Video Frame Interpolation" README.md &> /dev/null
-if [ $? -ne 0 ] && [ $? -ne 2 ]; then
-  echo "Move to RIFE directory"
-  exit 1
-fi
+CONDA_SH="${CONDA_SH:-$HOME/Documents/.Deepfake/miniconda3/etc/profile.d/conda.sh}"
+CONDA_ENV="${CONDA_ENV:-rife}"
+RIFE_DIR="${RIFE_DIR:-$HOME/Documents/Personal/Varios/Other/Practical-RIFE}"
 
-function activate_env {
-  source "/home/miguel/Documents/.Deepfake/miniconda3/etc/profile.d/conda.sh" activate &&
-  conda activate 'rife' &&
-  sleep 0.2
-}
+[[ "$rife" =~ ^[0-9]+$ ]] || { echo "Error: -r must be an integer exponent" >&2; exit 1; }
+[ -d "$directory" ]      || { echo "Error: directory not found: $directory" >&2; exit 1; }
+[ -d "$RIFE_DIR" ] || { echo "Error: Practical-RIFE not found at $RIFE_DIR (set RIFE_DIR)" >&2; exit 1; }
 
-activate_env
+source "$CONDA_SH"
+conda activate "$CONDA_ENV"
 
-function get_padded_image_name {
-  local length=$1
-  local next_image_id=$2
-  local total_length=5
-  local number_padding=""
+cd "$directory"
+shopt -s nullglob
 
-  for i in $(seq 1 $((5-length))); do
-    number_padding+="0"
+# Extract images
+total_frames=0
+total_length=0
+ mkdir -p frames_upscaled
+for video in *_upscaled.mp4; do
+  directory_name=$(echo "$video" | cut -d '.' -f 1)
+  extract_images -f "$video"
+  mv "Images" "$directory_name"
+  frames=$(~/.scripts/video_frames -v "$video")
+  length=$(~/.scripts/video_length -v "$video")
+  total_frames=$((total_frames + frames))
+  total_length=$(echo "$total_length + $length" | bc -l)
+  counter=0
+  last_number=$(ls frames_upscaled/ | wc -l)
+  for image in ${directory_name}/*; do
+    counter=$((counter + 1))
+    final_name=$(get_filename $((last_number + counter)))
+    cp $image frames_upscaled/$final_name
   done
-  number_padding+=${next_image_id}
-  echo "image_${number_padding}.png"
-}
-
-# Duplicate last frame
-function duplicate_images {
-  local last_image_id=$(ls Images | wc -l)
-  local next_image_id=$((last_image_id+1))
-  local n_duplicate=$((2**rife-1))
-  local number_digits=5
-  pwd
-  last_image_name=$(ls Images/ | tail -n 1)
-  for n in $(seq 1 ${n_duplicate}); do
-    cp "Images/${last_image_name}" "Images/$(get_padded_image_name ${#next_image_id} ${next_image_id})"
-    next_image_id=$((next_image_id+1))
-  done
-}
-
-subdir=1
-counter=1
-mkdir -p "${directory}/Images"
-for file in "${directory}"/*.*; do
-  filename=$(echo ${file##*/} | cut -d '.' -f 1)
-  python3 inference_video.py --exp=${rife} --video="${file}"
-  # Original scene no longer needed
-  rm "${file}"
-  mkdir -p "${directory}/${subdir}"
-  mv "${directory}"/*X*fps* "${directory}/${subdir}"
-  root=$(pwd)
-  cd "${directory}/${subdir}"
-  $HOME/.scripts/extract_images -f *
-  duplicate_images
-  cd ..
-  for image in "${subdir}"/Images/*; do
-    cp "${image}" "Images/$(get_padded_image_name ${#counter} ${counter})"
-    counter=$((counter+1))
-  done
-  # Sub directory no longer needed
-  rm -rf "${subdir}"
-  cd "${root}"
-  subdir=$((subdir+1))
+  rm -rf $directory_name
 done
 
+# Interpolate
+cd "$RIFE_DIR"
+rm -rf vid_out
+python3 inference_video.py --img "${directory}/frames_upscaled" --exp="$rife"
+rm -rf "${directory}/frames_upscaled"
+
+echo "Total frames original: $total_frames"
+echo "Total length original: $total_length"
+total_interpolated_frames=$(ls $RIFE_DIR/vid_out | wc -l)
+echo "Total frames interpolated: $total_interpolated_frames"
+fps=$(echo "$total_interpolated_frames / $total_length" | bc -l)
+echo "Total fps original: $fps"
+
+# Create audio track
+cd "$directory"
+concat_vids $(ls -1 *_.mp4 | tr '\n' ' ')
+audio_frame_rate=$(mediainfo --Output='Audio;%FrameRate%' final.mp4 | sed 's/\.//')
+~/.scripts/extract_audio -f "final.mp4" -s $audio_frame_rate -e wma
+
+# Create video from images
+first_frame=$(ls ${RIFE_DIR}/vid_out | head -n 1 | cut -d '.' -f 1)
+frames_number=${#first_frame}
+echo $frames_number
+~/.scripts/images2video -f $fps -i 0 -s ${RIFE_DIR}/vid_out/%0${frames_number}d.png -o Final_interpolated.mp4
+
+# Merge video and audio
+~/.scripts/merge_audio_video -v Final_interpolated.mp4 -a "final.wma" -o "../Final_video.mp4"
+
+rm final.mp4 final.wma Final_interpolated.mp4

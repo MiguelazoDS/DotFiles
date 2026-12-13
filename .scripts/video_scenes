@@ -33,31 +33,19 @@ do
     esac
 done
 
-fps=$(mediainfo "$video" | awk '/FPS/ {print $4}' | head -n 1)
-fps_final=$(printf "%.0f" $fps)
+fps_final=$(mediainfo "$video" | awk '/FPS/ {print $4}' | head -n 1)
 name=$(echo "$video" | cut -d '.' -f 1)
-ext=$(echo "$video" | cut -d '.' -f 2)
+ext="mp4"
 
-ffmpeg -i "${video}" -vsync cfr -r "${fps_final}" -pix_fmt yuv420p "${name}_normalized.${ext}"
+ffmpeg -i "${video}" -fps_mode cfr -r "${fps_final}" -pix_fmt yuv420p "${name}_normalized.${ext}"
 
-fps_half=$(printf "%.1f" $(echo "$fps_final/2" | bc -l))
-
-ffmpeg -i "${name}_normalized.${ext}" -vf fps=${fps_half} -vsync cfr "${name}_reduced.${ext}"
-
-scenedetect -i "${name}_reduced.${ext}" split-video
+hash scenedetect
+[[ $? -eq 1 ]] && (printf "python-scenedetect not installed\nInstalling..."; yay -S python-scenedetect --noconfirm)
+scenedetect -i "${name}_normalized.${ext}" detect-content split-video
 
 mkdir -p "${name}_scenes"
-mv *_reduced-Scene* "${name}_scenes"
+mv *_normalized-Scene* "${name}_scenes"
 
-counter=1
-for i in "${name}_scenes"/*; do
-  dir=${i%/*}
-  file=${i##*/}
-  mkdir -p "${dir}/${counter}"
-  mv "$i" "${dir}/${counter}"
-  root=$(pwd)
-  cd "${dir}/${counter}"
-  $HOME/.scripts/extract_images -f *
-  cd "${root}"
-  counter=$((counter+1))
-done
+# Remove unneeded video
+rm -rf *_normalized.${ext}
+

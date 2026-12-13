@@ -36,6 +36,6 @@ done
 
 [ ! -d Images ] && (mkdir Images)
 
-# -vsync vfr avoid duplicate frames
-ffmpeg -i "$file" -vsync vfr Images/image_%05d.png
+# -fps_mode vfr avoid duplicate frames
+ffmpeg -i "$file" -fps_mode vfr Images/image_%05d.png
 
