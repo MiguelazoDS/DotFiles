@@ -9,18 +9,18 @@ config('clangd', {})
 config('cmake', {})
 config('diagnosticls', {})
 config('dockerls', {
-	    settings = {
+      settings = {
         docker = {
-	    languageserver = {
-	        formatter = {
-		    ignoreMultilineInstructions = true,
-		},
-	    },
-	}
+      languageserver = {
+          formatter = {
+        ignoreMultilineInstructions = true,
+    },
+      },
+  }
     }
 })
 config('grammarly', {})
-config('hls', {})
+--config('hls', {})
 config('jsonls', {})
 config('lemminx', {})
 config('lua_ls', {
@@ -70,14 +70,15 @@ require("mason-lspconfig").setup {
     "diagnosticls",
     "dockerls",
     "grammarly",
-    "hls",
+    --"hls",
     "jsonls",
     "lemminx",
     "lua_ls",
     "marksman",
     "pyright",
     "sqlls",
-    "texlab" },                     -- ensure these servers are always installed
+    "texlab",
+    "hyprls"},                     -- ensure these servers are always installed
   automatic_installation = true,    -- automatically detect which servers to install (based on which servers are set up via lspconfig)
   ui = {
     icons = {

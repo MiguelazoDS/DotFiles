@@ -56,7 +56,8 @@ api.nvim_set_keymap('n', '<space>ff', '<cmd>lua vim.lsp.buf.format({async = fals
 api.nvim_set_keymap('n', '<space>k', '<cmd>lua vim.diagnostic.open_float()<CR>', opts)
 
 -- Markdown preview
-map('n', '<LEADER>m', '<Plug>MarkdownPreviewToggle')
+-- map('n', '<LEADER>m', '<Plug>MarkdownPreviewToggle')
+map('n', '<LEADER>m', ':RenderMarkdown toggle<CR>')
 
 -- Vimtex
 map('n', '<LEADER>ll', '<Plug>(vimtex-compile)')

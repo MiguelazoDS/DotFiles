@@ -131,9 +131,9 @@ opt.listchars = {
 }
 
 -- Show diagnostic on cursor hold
-o.updatetime = 300
-api.nvim_create_autocmd("CursorHold", {
-  callback = function()
-    diagnostic.open_float(nil, { focus = false })
-  end,
-})
+--o.updatetime = 300
+--api.nvim_create_autocmd("CursorHold", {
+  --callback = function()
+    --diagnostic.open_float(nil, { focus = false })
+  --end,
+--})
